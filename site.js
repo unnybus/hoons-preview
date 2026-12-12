@@ -25,3 +25,15 @@
 
 /* v5: mark the price-list tabs while they are stuck under the floating header */
 (function(){var n=document.querySelector('.sv-nav');if(!n)return;var f=function(){n.classList.toggle('stuck',window.innerWidth<=820&&n.getBoundingClientRect().top<=66)};window.addEventListener('scroll',f,{passive:true});f()})();
+
+/* v7: the fixed Book button raises three choices; closes on the dim area, Esc, or after a choice */
+(function(){var d=document.getElementById('dock');if(!d)return;var b=d.querySelector('.dock-btn'),sc=document.querySelector('.dock-scrim');
+  var set=function(on){d.classList.toggle('on',on);b.setAttribute('aria-expanded',on?'true':'false')};
+  b.addEventListener('click',function(){set(!d.classList.contains('on'))});
+  if(sc)sc.addEventListener('click',function(){set(false)});
+  [].forEach.call(d.querySelectorAll('.dock-opts>*'),function(o){o.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  window.addEventListener('pageshow',function(){set(false)});
+  if('IntersectionObserver' in window){var seen=[],own=[].filter.call(document.querySelectorAll('a.btn-s'),function(x){return (x.getAttribute('href')||'').indexOf('book.html')===0&&!d.contains(x)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){var i=seen.indexOf(en.target);if(en.isIntersecting&&i<0)seen.push(en.target);if(!en.isIntersecting&&i>-1)seen.splice(i,1)});d.classList.toggle('away',seen.length>0)});own.forEach(function(x){io.observe(x)})}
+})();
