@@ -608,3 +608,89 @@ a[data-edit],button[data-edit],.bk-m .ctx a[data-edit],.s5-hd a[data-edit]{displ
  /* price-list tabs stick right under the bar */
  .sv-nav.stuck{box-shadow:none}
 }
+
+/* v10 (12/12): fit every phone size (320–430px wide, short and tall screens, notch / home-indicator areas) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button{touch-action:manipulation}
+button,.btn,.bbar>*{-webkit-user-select:none;user-select:none}
+.btn:active,.btn-o:active{opacity:.78}
+/* touch screens have no hover: a tapped button must not stay in its hover look */
+@media (hover:none),(pointer:coarse){
+ .btn-s:hover{opacity:1}
+ .btn-o:hover{background:transparent;color:var(--ink)}
+ .band .btn:hover{background:transparent;color:#f5f5f2}
+ .salon:hover .ph img,.sty:hover .ph img{transform:none}
+ .lnk:hover .ar,.row-lnk:hover .ar{transform:none}
+ .cal button:not(:disabled):not(.on):hover{background:#fff}
+ .btn:active,.btn-o:active{opacity:.78}
+}
+@media (max-width:820px){
+ :root{--bb:calc(69px + env(safe-area-inset-bottom,0px))}
+ /* notch in landscape: content and bars stay clear of the cut-out */
+ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+ .hd,.menu-top{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+ .bbar{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+ /* home first screen: the photo takes whatever height is left, so both buttons sit just above the bottom bar on any screen height */
+ .hero{display:flex;flex-direction:column;min-height:calc(100vh - var(--hd) - var(--bb));min-height:calc(100svh - var(--hd) - var(--bb))}
+ .hero .ph{flex:1 1 auto;height:auto;min-height:200px;max-height:600px;aspect-ratio:auto}
+ .hero-copy{flex:none;padding-bottom:16px}
+ /* grids must not be pushed wider than the screen by a long button label */
+ .pd{grid-template-columns:minmax(0,1fr)}
+ .sheet,.menu{overscroll-behavior:contain}
+ .ft{padding-bottom:calc(var(--bb) + 28px)}
+}
+/* narrow phones (iPhone SE 1st gen, Galaxy Fold cover: under 360px) */
+@media (max-width:359px){
+ .btn,.btn-o{font-size:15px;padding-left:14px;padding-right:14px}
+ .hero-copy .h1{font-size:38px}
+}
+/* short screens (iPhone SE, or any phone with the browser bars showing): smaller photo and tighter copy so both buttons still fit */
+@media (max-width:820px) and (max-height:640px){
+ .hero .ph{min-height:110px}
+ .hero-copy{padding-top:20px}
+ .hero-copy .h1{font-size:34px}
+ .hero-copy .sub{margin:10px 0 18px}
+}
+
+/* ===== v11 (12/12): one system. One black (#111), one corner (8px), two button heights (48 main / 32 small). See design/DESIGN.md ===== */
+:root{--ink:#111;--btn:#111;--on:#111;
+ --i-menu:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.25'%3E%3Cpath d='M2 9h20M2 15h20'/%3E%3C/svg%3E");
+ --i-close:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.25'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E");
+ --i-back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.25'%3E%3Cpath d='M20 12H4M10 6l-6 6 6 6'/%3E%3C/svg%3E");
+ --i-prev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.25'%3E%3Cpath d='M14.5 6l-6 6 6 6'/%3E%3C/svg%3E");
+ --i-next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.25'%3E%3Cpath d='M9.5 6l6 6-6 6'/%3E%3C/svg%3E");
+ --i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.25'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.band{background:#111}
+/* buttons: main 48px, small 32px, all 8px corners */
+.btn,.btn-o,.btn-o:hover,.band .btn,.band .btn:hover{height:48px;padding:0 28px;border-radius:8px;font-size:15px}
+.band .btn:hover{color:#111}
+.hd-book{height:32px;min-width:72px;padding:0 14px;border-radius:8px;font-size:13px}
+.tabs{border-radius:12px}.tabs button{height:40px;border-radius:8px}
+/* choice rows: a real 20px radio, 16px from the edge, 14px from the text */
+.opts{gap:8px}
+.opt{grid-template-columns:minmax(0,1fr) 20px;gap:14px;padding:14px 16px}
+.opt.has-ph{grid-template-columns:54px minmax(0,1fr) 20px}
+.opt.svc{grid-template-columns:minmax(0,1fr) auto 20px}
+.opt .r{width:20px;height:20px;border:1.25px solid #b9b6ae;border-radius:50%;background:#fff;box-shadow:none;justify-self:end}
+.opt.on .r{border-color:#fff;background:radial-gradient(circle at center,#fff 0 4.5px,rgba(255,255,255,0) 5.25px);box-shadow:none}
+.agree input{border-color:var(--cell);border-radius:4px}
+@media (min-width:821px){
+ /* booking summary (it is in the wireframe): a plain lined box, no float, no shadow */
+ .bk-sum{border:1px solid var(--rule);border-radius:8px;box-shadow:none}
+}
+@media (max-width:820px){
+ .hero-btns .btn,.hero-btns .btn-o,.sd .btn-s,.pd-btns .btn-s,.bk-done .acts .btn,.bk-done .acts .btn-o{height:48px}
+ .opts{gap:8px}.opt{padding:14px 16px}
+ .bbar>*{font-size:15px}
+ /* booking: the bottom action sits in the same white bar as the rest of the site */
+ body.book{padding-bottom:calc(var(--bb) + 24px)}
+ body.book::after,body.book.s5::after{height:var(--bb);background:#fff;border-top:1px solid var(--rule);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .bk-sum .btn{left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));height:48px;border-radius:8px;font-size:15px}
+}
+/* tablets in portrait (600–820px): same mobile layout, but nothing stretches edge to edge */
+@media (min-width:600px) and (max-width:820px){
+ .hero-btns{flex-direction:row}.hero-btns .btn,.hero-btns .btn-o{width:auto;min-width:220px}
+ .pd-btns .btn,.sd .btn,.gc .btn,.bk-done .acts .btn,.bk-done .acts .btn-o{width:auto;min-width:240px}
+ .bk,.bk-done{max-width:640px;margin-left:auto;margin-right:auto}
+ .bk-sum .btn{left:50%;right:auto;width:600px;margin-left:-300px}
+}
