@@ -26,7 +26,7 @@
      if(b){tabs=gs[0].subs;if(tabs.indexOf(S.tab)<0)S.tab=(service()&&service().sub)||tabs[0];list=D.services.filter(function(x){return x.beauty&&x.sub===S.tab})}
      else{tabs=gs.map(function(g){return g.id});if(tabs.indexOf(S.tab)<0)S.tab=(service()&&service().g)||tabs[0];list=D.services.filter(function(x){return x.g===S.tab})}
      return '<div class="tabs">'+tabs.map(function(t){var n=b?t:by(D.groups,t).name;return '<button data-tab="'+esc(t)+'"'+(t===S.tab?' class="on"':'')+'>'+esc(n)+'</button>'}).join('')+'</div><div class="opts one">'+
-       list.map(function(x){return opt('svc','data-service="'+x.id+'"','<span><b>'+esc(x.name)+'</b><small>'+x.dur+'</small></span><span class="pr">'+fp(x.price)+'</span>',S.service===x.id)}).join('')+'</div><p class="note">Prices vary by stylist level and hair length.</p>'},
+       list.map(function(x){return opt('svc','data-service="'+x.id+'"','<span><b>'+esc(x.name)+'</b><small>'+x.dur+'</small></span><span class="pr">'+fp(x.price)+'</span>',S.service===x.id)}).join('')+'</div><p class="note">Prices vary by stylist level and hair length.</p><p class="add-svc"><a href="#" data-add="1">+ Add another service</a></p>'},
    4:function(){var s=salon(),m=S.month||(S.month=new Date(today.getFullYear(),today.getMonth(),1)),first=(m.getDay()+6)%7,n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),h='';
      for(var i=0;i<first;i++)h+='<i></i>';
      for(var d=1;d<=n;d++){var dt=new Date(m.getFullYear(),m.getMonth(),d),off=dt<=today||!s.hours[dt.getDay()],on=S.date&&+dt===+S.date;h+='<button data-date="'+(+dt)+'"'+(off?' disabled':'')+(on?' class="on"':'')+'>'+d+'</button>'}
@@ -51,7 +51,7 @@
   function ctx(i){var s=S.salon&&salon(),p=stylist(),x=S.service&&service();if(i===2&&s)return esc(s.name)+' · '+s.suburb;if(i===3&&s)return (p?esc(p.name):'No preference')+' · '+esc(s.name);if(i===4&&x)return esc(x.name)+' · '+(p?esc(p.name):'No preference')+' · '+esc(s.name);if(i===5)return 'Almost done. Check your booking below.';return ''}
   function draw(){
     $$('.bk-step').forEach(function(el){var i=+el.dataset.s;el.classList.toggle('is-active',i===S.step);el.classList.toggle('is-done',i<S.step);$('.v',el).textContent=i<S.step?vals(i):'';
-      var c=ctx(i);$('.ctx',el).innerHTML=c?'<span>'+c+'</span>'+(i>1&&i<5?'<a href="#" data-edit="'+(i-1)+'">Change</a>':''):'';if(i===S.step)$('.bk-c',el).innerHTML=R[i]()});
+      var c=ctx(i);$('.ctx',el).innerHTML=c?'<span'+(i>1&&i<5?' class="chip"':'')+'>'+c+'</span>'+(i>1&&i<5?'<a href="#" data-edit="'+(i-1)+'">Change</a>':''):'';if(i===S.step)$('.bk-c',el).innerHTML=R[i]()});
     $$('#bk-prog i').forEach(function(el,i){el.classList.toggle('on',i<S.step)});
     $('#sum').innerHTML=sumRows(false);if(S.salon){$('#sum-img').src=salon().img}
     var b=$('#bk-next');b.disabled=!ok();b.textContent=S.step===5?'Pay deposit & book':'Continue';$('#bk-note').hidden=S.step===5;
@@ -67,6 +67,7 @@
     if('date' in d){S.date=new Date(+d.date);S.time=null}
     if('time' in d)S.time=+d.time;
     draw()});
+  document.addEventListener('click',function(e){if(e.target.closest('[data-add]'))e.preventDefault()});
   document.addEventListener('change',function(e){if(e.target.id==='agree'){S.agree=e.target.checked;$('#bk-next').disabled=!ok()}});
   $('#bk-next').addEventListener('click',function(){if(!ok())return;if(S.step<5){go(S.step+1);return}
     $('#bk-flow').hidden=true;$('#bk-done').hidden=false;$('#done-sum').innerHTML=sumRows(true);$('#done-img').src=salon().img;$('#done-dir').href=salon().dir;document.body.classList.add('done');$('#bk-back').style.visibility='hidden';window.scrollTo(0,0)});
