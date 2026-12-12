@@ -1,0 +1,24 @@
+/* HOONS 공통 동작: 메뉴, 전화·길찾기 목록, 오늘 영업시간, 디자이너 필터, 시술 탭, 기프트 금액 */
+(function(){
+  var $=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  $('[data-open]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.open);if(t)t.classList.add('on')})});
+  $('[data-close]').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.close).classList.remove('on')})});
+  $('.sheet').forEach(function(s){s.addEventListener('click',function(e){if(e.target===s)s.classList.remove('on')})});
+  // 시드니 요일 기준
+  var d=0;try{var wd=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',weekday:'short'}).format(new Date());d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(wd)}catch(e){d=new Date().getDay()}
+  $('[data-open-today]').forEach(function(el){try{var h=JSON.parse(el.dataset.openToday)[d];el.textContent=h?('Open today '+h):'Closed today'}catch(e){}});
+  $('.hours li').forEach(function(li){if(+li.dataset.day===d){li.classList.add('today');li.firstChild.textContent+=' · Today'}});
+  // 디자이너 필터
+  var st={salon:'',cat:''},cards=$('#stys .sty');
+  $('.flt-g').forEach(function(g){$('button',g).forEach(function(b){b.addEventListener('click',function(){$('button',g).forEach(function(x){x.classList.remove('on')});b.classList.add('on');st[g.dataset.f]=b.dataset.v;var n=0;
+    cards.forEach(function(c){var ok=(!st.salon||c.dataset.salon===st.salon)&&(!st.cat||(' '+c.dataset.cat+' ').indexOf(' '+st.cat+' ')>-1);c.classList.toggle('hide',!ok);if(ok)n++});
+    var none=document.getElementById('flt-none');if(none)none.style.display=n?'none':'block'})})});
+  // 시술 탭: 화면에 보이는 분류 표시
+  var nav=document.getElementById('sv-nav');
+  if(nav&&'IntersectionObserver' in window){var links=$('a',nav),secs=$('.sv-g');
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('on',on);if(on&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=a.offsetLeft-20})}})},{rootMargin:'-25% 0px -65% 0px'});
+    secs.forEach(function(s){io.observe(s)})}
+  // 기프트 금액
+  var buy=document.getElementById('gc-buy');
+  $('#amts .amt').forEach(function(b){b.addEventListener('click',function(){$('#amts .amt').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(buy)buy.textContent='Buy $'+b.dataset.v+' gift card'})});
+})();
