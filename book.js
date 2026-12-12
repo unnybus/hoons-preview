@@ -51,7 +51,7 @@
   function ctx(i){var s=S.salon&&salon(),p=stylist(),x=S.service&&service();if(i===2&&s)return esc(s.name)+' · '+s.suburb;if(i===3&&s)return (p?esc(p.name):'No preference')+' · '+esc(s.name);if(i===4&&x)return esc(x.name)+' · '+(p?esc(p.name):'No preference')+' · '+esc(s.name);if(i===5)return 'Almost done. Check your booking below.';return ''}
   function draw(){
     $$('.bk-step').forEach(function(el){var i=+el.dataset.s;el.classList.toggle('is-active',i===S.step);el.classList.toggle('is-done',i<S.step);$('.v',el).textContent=i<S.step?vals(i):'';
-      var c=ctx(i);$('.ctx',el).innerHTML=c?'<span'+(i>1&&i<5?' class="chip"':'')+'>'+c+'</span>'+(i>1&&i<5?'<a href="#" data-edit="'+(i-1)+'">Change</a>':''):'';if(i===S.step)$('.bk-c',el).innerHTML=R[i]()});
+      var c=ctx(i);$('.ctx',el).innerHTML=c?'<span>'+c+'</span>'+(i===2?'<a href="#" data-edit="1">Change</a>':''):'';if(i===S.step)$('.bk-c',el).innerHTML=R[i]()});
     $$('#bk-prog i').forEach(function(el,i){el.classList.toggle('on',i<S.step)});
     $('#sum').innerHTML=sumRows(false);if(S.salon){$('#sum-img').src=salon().img}
     var b=$('#bk-next');b.disabled=!ok();b.textContent=S.step===5?'Pay deposit & book':'Continue';$('#bk-note').hidden=S.step===5;
