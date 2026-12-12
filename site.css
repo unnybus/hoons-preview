@@ -546,10 +546,11 @@ a[data-edit],button[data-edit],.bk-m .ctx a[data-edit],.s5-hd a[data-edit]{displ
  .sd .btn-s,.pd-btns .btn-s{height:56px}
  .bk-done .acts{gap:8px;align-items:stretch}.bk-done .acts .btn,.bk-done .acts .btn-o{height:56px;flex:none}
  .band .btn{width:auto}
- /* booking: white rounded panel on the ivory page, full-width pill action at the bottom */
+ /* booking: full-width pill action at the bottom */
  .bk-top{grid-template-columns:44px 1fr 44px;padding:0 10px}
  .bk-top .bk-back{font-size:0;width:44px;height:44px}
- .bk,.bk-done{margin:12px 12px 0;padding:22px 14px 26px;background:rgba(255,255,255,.96);border-radius:25px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+ /* no panel: booking sits flat on the ivory page, as in the wireframe */
+ .bk{padding:22px 20px 30px}
  .bk-m .h3{font-size:22px;font-weight:700;letter-spacing:-.02em}
  .bk-m .ctx{align-items:center;gap:8px;margin-top:10px}
  .opts{gap:6px;border-top:0}
