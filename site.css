@@ -590,3 +590,20 @@ a[data-edit],button[data-edit],.bk-m .ctx a[data-edit],.s5-hd a[data-edit]{displ
  .sheet a{padding:16px 0}
 }
 @media (max-width:820px) and (prefers-reduced-motion:reduce){.sheet-in{transition:none}}
+
+/* v9 (12/12): mobile top bar = attached to the top edge, full width, white, hairline below (same family as the bottom bar). No floating, no radius. */
+@media (max-width:820px){
+ :root{--hd:50px}
+ body{padding-top:50px}
+ .hd{top:0;left:0;right:0;height:50px;background:#fff;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0 20px}
+ .hero,.ab-hero,.gc{margin-top:0}
+ .hero .ph{height:clamp(220px,calc(100vh - 463px),520px);height:clamp(220px,calc(100svh - 463px),520px)}
+ /* menu: its top row sits exactly where the header is */
+ .menu{padding:0 0 30px}
+ .menu-top{margin:0;height:50px;padding:0 20px;background:#fff;border:0;border-bottom:1px solid var(--rule);border-radius:0}
+ /* booking page top row: same bar */
+ body.book{padding-top:0}
+ .bk-top{top:0;margin:0;height:50px;background:#fff;border:0;border-bottom:1px solid var(--rule);border-radius:0;padding:0 10px}
+ /* price-list tabs stick right under the bar */
+ .sv-nav.stuck{box-shadow:none}
+}
