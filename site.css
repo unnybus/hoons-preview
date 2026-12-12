@@ -357,3 +357,109 @@ input,textarea{font:inherit;color:inherit}
  .bk-done .acts{flex-direction:column}.bk-done .acts .btn{flex:none;height:50px}
 }
 .mb-btn{display:none}
+
+/* ===== v2: Saint Laurent reference (ref/DESIGN_saint-laurent.md) — buttons, bottom bar, fields ===== */
+/* buttons: one flat black rectangle, 12px uppercase; secondary is text only */
+.btn{height:44px;padding:0 22px;font-size:12px;line-height:12px;text-transform:uppercase;letter-spacing:.02em;border:0}
+.btn-s{background:var(--btn);color:#fff}
+.btn-o,.btn-o:hover{background:transparent;color:var(--ink);padding:0;height:44px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.btn-o:hover{opacity:.6}
+.hero-btns{gap:28px;align-items:center}
+.hd-book{height:34px;padding:0 20px;font-size:12px;line-height:12px;text-transform:uppercase;letter-spacing:.02em}
+.band .btn,.band .btn:hover{border:0;background:transparent;color:#f5f5f2;padding:0;height:auto;text-decoration:underline;text-underline-offset:5px}
+.bk-done .acts{gap:28px;align-items:center}.bk-done .acts .btn{flex:none}
+.tick{display:none}
+/* fields: underline only, no box, no fill */
+.fld{gap:2px;margin-bottom:22px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.fld input,.fld textarea{border:0;border-bottom:1px solid var(--ink);background:transparent;padding:0;height:40px;font-weight:400;text-transform:none;letter-spacing:0}
+.fld textarea{height:66px;padding:10px 0;resize:none}
+.fld input:focus,.fld textarea:focus{border-bottom-width:2px}
+.agree input{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:1px solid var(--ink);background:transparent;margin-top:1px}
+.agree input:checked{background:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
+/* option lists: hairline rows instead of white boxes */
+.opts{gap:0;border-top:1px solid var(--rule)}
+.opt{border:0;border-bottom:1px solid var(--rule);background:transparent;padding:15px 0}
+.opt.on{background:transparent;border-color:var(--rule)}
+.opt .r{width:9px;height:9px;border:1px solid var(--ink);border-radius:0}
+.opt.on b{font-weight:700}
+.slots button{background:transparent;border-color:var(--rule)}
+.amt{background:transparent;border-color:var(--rule)}
+.bk-sum{border:0;background:#f4f1ea}
+.hours li.today{background:transparent}
+@media (max-width:820px){
+ body{padding-bottom:48px}
+ .hd-book{display:none}
+ .hero-btns{gap:6px;align-items:stretch}.hero-btns .btn{height:48px}.hero-btns .btn-o{height:44px}
+ .sd .btn-s,.pd-btns .btn-s{height:48px}
+ /* bottom bar: one black action, the rest plain text — no boxed thirds */
+ .bar,.bar.two{display:flex;align-items:stretch;height:48px;background:var(--bg-hd);border-top:1px solid var(--rule);padding:0}
+ .bar a,.bar button{border:0;font-size:12px;letter-spacing:.02em;padding:0 16px;flex:none}
+ .bar .b{flex:1;background:var(--btn);color:#fff;justify-content:center}
+ .bar a:not(.b),.bar button{color:var(--ink)}
+ .bar a:not(.b):last-child,.bar button:last-child{padding-right:20px}
+ .opt{padding:16px 20px;margin:0 -20px;width:calc(100% + 40px)}
+ .bk-sum{background:transparent}
+ .bk-sum .btn{height:48px;font-size:12px;letter-spacing:.02em}
+ .bk-done .acts{gap:6px;align-items:stretch}.bk-done .acts .btn{height:48px}.bk-done .acts .btn-o{height:44px}
+}
+/* links: underlined text, no diagonal arrow icons */
+.ar{display:none}
+.lnk{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.srow a{text-decoration:underline;text-underline-offset:4px}
+
+/* ===== v3: floating top bar + floating bottom bar (measured from medicalo.co.kr mobile, 390px) =====
+   top: inset 15px, height 44px, white, radius 10px, padding 0 20px, burger 25px x 2 lines (1px, 6px apart)
+   bottom: inset 15px / 30px from bottom, height 55px, radius 20px, rgba(229,229,229,.15) + blur 20px, 1px #f8f8f8, padding 0 20px, button 30px high pill */
+@media (max-width:820px){
+ :root{--hd:65px}
+ body{padding-top:59px;padding-bottom:100px}
+ .hd{position:fixed;top:15px;left:15px;right:15px;height:44px;background:#fff;border:0;border-radius:10px;padding:0 20px}
+ .hd-logo{height:30px}.hd-logo img{height:100%;width:auto}
+ .hd-menu{width:25px;height:30px;gap:5px}.hd-menu i{width:25px;height:1px}
+ .hero,.ab-hero,.gc{margin-top:-59px}
+ .bar,.bar.two{position:fixed;left:15px;right:15px;bottom:30px;height:55px;display:flex;align-items:center;gap:20px;padding:0 20px;background:rgba(229,229,229,.15);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid #f8f8f8;border-radius:20px}
+ .bar a,.bar button{flex:none;padding:0;border:0;font-size:14px;text-transform:none;letter-spacing:-.01em;color:var(--ink);height:auto}
+ .bar a:not(.b):last-child,.bar button:last-child{padding-right:0}
+ .bar .b{order:3;flex:none;margin-left:auto;height:30px;min-width:78px;padding:0 16px;background:var(--btn);color:#fff;border-radius:999px;font-size:13px}
+ /* booking page top bar follows the same shape */
+ body.book{padding-top:0}
+ .bk-top{position:sticky;top:15px;margin:15px 15px 0;height:44px;border:0;border-radius:10px;background:#fff;padding:0 12px}
+ .bk-top a.lg{height:30px}
+ .menu-top{height:74px}
+}
+
+/* ===== v5: detail pass on A (medicalo floating bars). Rule: floating layer = rounded, page content = square ===== */
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.btn-s{transition:opacity .18s}.btn-s:hover{background:var(--btn);opacity:.82}
+@media (min-width:821px){
+ .sd .btn-o,.btn-o.btn-w{width:auto;justify-content:flex-start}
+}
+@media (max-width:820px){
+ /* footer carries the space for the floating bar, so no off-colour strip under it */
+ body{padding-bottom:0}.ft{padding-bottom:112px}
+ /* bottom bar type follows the reference (15px text, 30px button) */
+ .bar a,.bar button{font-size:15px}
+ .bar .b{font-size:14px;transition:opacity .18s}.bar .b:active{opacity:.75}
+ /* menu: top row sits exactly where the floating header is, so nothing jumps when it opens */
+ .menu{padding:0 15px 30px}
+ .menu-top{margin:15px 0 0;height:44px;padding:0 20px;background:#fff;border:0;border-radius:10px}
+ .menu-top .hd-logo{height:30px}
+ .menu .x{width:25px;height:30px}.menu .x::before,.menu .x::after{left:1px;right:1px;top:14px;height:1px}
+ .menu-nav{padding:8px 20px 0}
+ .menu-nav a{font-size:28px;padding:14px 0}
+ .menu-nav a:last-child{border-bottom:0}
+ .menu-sub{padding:0 20px}.menu-foot{padding-left:20px;padding-right:20px}
+ /* call / directions sheet: a floating card, same shape as the bar */
+ .sheet{padding:0 15px 30px}
+ .sheet-in{border-radius:20px;padding:20px 20px 8px}
+ .sheet a:last-child{border-bottom:0}
+ /* price list: when the category tabs stick, the area behind the floating header turns solid */
+ .sv-nav.stuck{box-shadow:0 -22px 0 var(--bg),0 -44px 0 var(--bg),0 -66px 0 var(--bg)}
+ /* booking: the action sits in the same floating bar instead of a full-width strip */
+ body.book{padding-bottom:120px}
+ body.book::after{content:'No payment until the final step';left:15px;right:15px;bottom:30px;height:55px;display:flex;align-items:center;padding:0 20px;font-size:13px;color:var(--mut);background:rgba(229,229,229,.15);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid #f8f8f8;border-radius:20px}
+ body.book.s5::after{content:'Deposit $30';font-size:15px;color:var(--ink)}
+ body.book.done::after{display:none}
+ .bk-sum .btn{left:auto;right:36px;bottom:42px;height:30px;min-width:78px;width:auto;padding:0 16px;border-radius:999px;font-size:14px;text-transform:none;letter-spacing:-.01em}
+}

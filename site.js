@@ -22,3 +22,6 @@
   var buy=document.getElementById('gc-buy');
   $('#amts .amt').forEach(function(b){b.addEventListener('click',function(){$('#amts .amt').forEach(function(x){x.classList.remove('on')});b.classList.add('on');if(buy)buy.textContent='Buy $'+b.dataset.v+' gift card'})});
 })();
+
+/* v5: mark the price-list tabs while they are stuck under the floating header */
+(function(){var n=document.querySelector('.sv-nav');if(!n)return;var f=function(){n.classList.toggle('stuck',window.innerWidth<=820&&n.getBoundingClientRect().top<=66)};window.addEventListener('scroll',f,{passive:true});f()})();
