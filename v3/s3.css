@@ -749,9 +749,11 @@ body.journal:not(.article) .jn-end{padding-bottom:110px}
 .frame h1 .serif{color:#E2C3A3 !important}
 .frame .bar #clock{color:#E2C3A3}
 /* stylist rows: portrait first, then the salon */
-.strip img:nth-child(1){aspect-ratio:3/4}
-.strip img:nth-child(2){aspect-ratio:4/3}
-.row .gallery img:nth-child(1){aspect-ratio:3/4}
+/* stylists come after the salons now: own spacing instead of the hero hand-off */
+#stylists{position:relative;padding:clamp(96px,11vw,160px) var(--pad) clamp(64px,8vw,120px);border-top:1px solid var(--ink);background:var(--bg)}
+/* every photo in the stylist rows: one size, bigger */
+.strip img,.row.lead .strip img,.strip img:nth-child(n){height:200px;width:auto;aspect-ratio:3/4}
+.row .gallery img,.row .gallery img:nth-child(n){aspect-ratio:3/4}
 .row .desc .at{display:block;margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .row .case{white-space:nowrap}
 /* salon blocks */
@@ -789,6 +791,8 @@ body.journal:not(.article) .jn-end{padding-bottom:110px}
 .k6-foot a{color:inherit;text-decoration:none}
 @media (max-width:1000px){
   .nav .wm img{height:36px}
+  #stylists{padding:72px var(--pad) 64px}
+  .row .strip img,.row.lead .strip img,.row .strip img:nth-child(n){height:220px;aspect-ratio:3/4}
   .k6-p b{font-size:17px}
   .hrs li{max-width:none}
   .s6-top .one em{display:block;margin:4px 0 0}

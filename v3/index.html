@@ -7,7 +7,7 @@
 <meta name="description" content="HOONS is a Korean hair salon with six salons across Sydney: Strathfield, Chatswood and Eastwood.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Archivo:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s3.css?v=s3a">
+<link rel="stylesheet" href="s3.css?v=s3b">
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -17,8 +17,8 @@
     <button class="burger" aria-label="menu" aria-expanded="false" onclick="const n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><i></i><i></i><i></i></button>
   </div>
   <div class="menu"><div class="mi">
-    <a href="#work">Stylists</a>
-    <a href="#salons">Salons</a>
+    <a href="#work">Salons</a>
+    <a href="#stylists">Stylists</a>
     <a href="#what">Services</a>
     <a href="#studio">About</a>
     <div class="ctas"><a class="c2" href="../book.html">Book an appointment</a></div>
@@ -41,83 +41,8 @@
 
 <main>
 
-<!-- STYLISTS: v5 rows -->
-<section id="work">
-  <div class="intro">
-    <h2 class="rv">Fifteen stylists across six salons, all trained in Korea. Start with our four directors, then find the one who fits your hair. <b>Here are eight of them.</b></h2>
-    <div class="side rv" style="--i:1"><span class="mono">Our stylists</span></div>
-  </div>
-  <div class="rows">
-    <div class="row rv lead" id="yuna" data-href="../stylist-yuna.html" role="button" tabindex="0" style="--i:0">
-      <div class="name">Yuna W<small>Creative Director · ARDOR by HOONS</small><a class="case" href="../book.html?salon=ardor&amp;stylist=yuna">Book with Yuna <i>↗</i></a></div>
-      <div class="tags"><span>Layered perm</span><span>Personal-colour dye</span></div>
-      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
-      <div class="strip"><img src="../assets/stylists/yuna.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_04_mirrors_row.jpg" alt="" loading="lazy"></div>
-      <p class="desc">Layered perm expert, with custom colour matched to your personal colour tone. Formerly at CHAHONG in Seoul.<span class="at">ARDOR by HOONS, Chatswood</span></p>
-      <div class="gallery"><div class="gi"><img src="../assets/stylists/yuna.jpg" alt="Yuna W" loading="lazy"><img src="../assets/salons_real/ardor_04_mirrors_row.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_03_stone_shelf.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_05_window_bar.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_02_shampoo.jpg" alt="" loading="lazy"></div></div>
-    </div>
-    <div class="row rv" id="hyun" data-href="../stylist-hyun.html" role="button" tabindex="0" style="--i:1">
-      <div class="name">Hyun K<small>Director · The HOONS</small><a class="case" href="../book.html?salon=the-hoons&amp;stylist=hyun">Book with Hyun <i>↗</i></a></div>
-      <div class="tags"><span>Face-framing cuts</span><span>Balayage</span><span>Men&#x27;s iron perm</span></div>
-      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
-      <div class="strip"><img src="../assets/stylists/hyun.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_08_mirrors_wide.jpg" alt="" loading="lazy"></div>
-      <p class="desc">From face-framing cuts to soft colours, balayage, natural perms and men’s iron perms, I bring out the best in you with subtle, thoughtful touches. Effortless yet elevated.<span class="at">The HOONS, Eastwood</span></p>
-      <div class="gallery"><div class="gi"><img src="../assets/stylists/hyun.jpg" alt="Hyun K" loading="lazy"><img src="../assets/salons_real/the-hoons_08_mirrors_wide.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_07_mirrors_b.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_02_waiting.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_01_shampoo.jpg" alt="" loading="lazy"></div></div>
-    </div>
-    <div class="row rv" id="min" data-href="../stylist-min.html" role="button" tabindex="0" style="--i:2">
-      <div class="name">Min P<small>Creative Director · Collective</small><a class="case" href="../book.html?salon=collective&amp;stylist=min">Book with Min <i>↗</i></a></div>
-      <div class="tags"><span>C+S design perm</span><span>Ash brown colour</span></div>
-      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
-      <div class="strip"><img src="../assets/stylists/min.jpg" alt="" loading="lazy"><img src="../assets/salons_real/collective_07_mirrors_long.jpg" alt="" loading="lazy"></div>
-      <p class="desc">Easy styles made to suit your lifestyle. Hair that’s simple to manage and naturally beautiful every day.<span class="at">HOONS Collective, Eastwood</span></p>
-      <div class="gallery"><div class="gi"><img src="../assets/stylists/min.jpg" alt="Min P" loading="lazy"><img src="../assets/salons_real/collective_07_mirrors_long.jpg" alt="" loading="lazy"><img src="../assets/salons_real/collective_02_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/collective_09_mirrors_close.jpg" alt="" loading="lazy"><img src="../assets/salons_real/collective_03_shampoo.jpg" alt="" loading="lazy"></div></div>
-    </div>
-    <div class="row rv" id="jisun" data-href="../stylist-jisun.html" role="button" tabindex="0" style="--i:3">
-      <div class="name">Jisun S<small>Creative Director · Métier</small><a class="case" href="../book.html?salon=metier&amp;stylist=jisun">Book with Jisun <i>↗</i></a></div>
-      <div class="tags"><span>Hush cut</span><span>Layered perm</span><span>Natural balayage</span></div>
-      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
-      <div class="strip"><img src="../assets/stylists/jisun.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_06_interior.jpg" alt="" loading="lazy"></div>
-      <p class="desc">Hush cut and layered perm specialist, with natural balayage and personalised designs tailored to your unique beauty.<span class="at">HOONS Métier, Chatswood</span></p>
-      <div class="gallery"><div class="gi"><img src="../assets/stylists/jisun.jpg" alt="Jisun S" loading="lazy"><img src="../assets/salons_real/metier_06_interior.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_04_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_07_interior_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_08_shampoo.jpg" alt="" loading="lazy"></div></div>
-    </div>
-    <div class="row rv" id="may" data-href="../stylist-may.html" role="button" tabindex="0" style="--i:4">
-      <div class="name">May J<small>Director · The Gallery</small><a class="case" href="../book.html?salon=the-gallery&amp;stylist=may">Book with May <i>↗</i></a></div>
-      <div class="tags"><span>Cloud perm</span><span>Hippie waves</span><span>Layered cut</span></div>
-      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
-      <div class="strip"><img src="../assets/stylists/may.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-gallery_10_mirrors_row.jpg" alt="" loading="lazy"></div>
-      <p class="desc">I specialise in soft, detailed textures and styles that match your face shape and personality. Let’s create a fresh, feel-good look that makes you smile every time you see the mirror.<span class="at">HOONS The Gallery, Strathfield</span></p>
-      <div class="gallery"><div class="gi"><img src="../assets/stylists/may.jpg" alt="May J" loading="lazy"><img src="../assets/salons_real/the-gallery_10_mirrors_row.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-gallery_05_mirrors.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-gallery_06_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-gallery_11_waiting.jpg" alt="" loading="lazy"></div></div>
-    </div>
-    <div class="row rv" id="sarang" data-href="../stylist-sarang.html" role="button" tabindex="0" style="--i:5">
-      <div class="name">Sarang K<small>Senior Stylist · The HOONS</small><a class="case" href="../book.html?salon=the-hoons&amp;stylist=sarang">Book with Sarang <i>↗</i></a></div>
-      <div class="tags"><span>Natural perm</span><span>Magic straightening</span></div>
-      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
-      <div class="strip"><img src="../assets/stylists/sarang.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_08_mirrors_wide.jpg" alt="" loading="lazy"></div>
-      <p class="desc">The “Hair Wizard” with 14 years of artistry. I analyse your face shape and hair texture to balance what you want with what your hair needs, and cut down your morning styling time.<span class="at">The HOONS, Eastwood</span></p>
-      <div class="gallery"><div class="gi"><img src="../assets/stylists/sarang.jpg" alt="Sarang K" loading="lazy"><img src="../assets/salons_real/the-hoons_08_mirrors_wide.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_07_mirrors_b.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_02_waiting.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_01_shampoo.jpg" alt="" loading="lazy"></div></div>
-    </div>
-    <div class="row rv" id="lauren" data-href="../stylist-lauren.html" role="button" tabindex="0" style="--i:6">
-      <div class="name">Lauren L<small>Senior Stylist · Métier</small><a class="case" href="../book.html?salon=metier&amp;stylist=lauren">Book with Lauren <i>↗</i></a></div>
-      <div class="tags"><span>Layered cuts</span><span>Korean perms</span><span>Colour &amp; highlights</span></div>
-      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
-      <div class="strip"><img src="../assets/stylists/lauren.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_06_interior.jpg" alt="" loading="lazy"></div>
-      <p class="desc">I bring 11 years of experience, including my time at Juno Hair in Korea, to styles designed around your face shape, personality and lifestyle. I love creating polished looks with precise layered cuts, natural wave perms and custom colour.<span class="at">HOONS Métier, Chatswood</span></p>
-      <div class="gallery"><div class="gi"><img src="../assets/stylists/lauren.jpg" alt="Lauren L" loading="lazy"><img src="../assets/salons_real/metier_06_interior.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_04_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_07_interior_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_08_shampoo.jpg" alt="" loading="lazy"></div></div>
-    </div>
-    <div class="row rv" id="bibi" data-href="../stylist-bibi.html" role="button" tabindex="0" style="--i:6">
-      <div class="name">Bibi L<small>Senior Stylist · ARDOR by HOONS</small><a class="case" href="../book.html?salon=ardor&amp;stylist=bibi">Book with Bibi <i>↗</i></a></div>
-      <div class="tags"><span>Layered cut</span><span>Layered perm</span><span>Wave perms</span></div>
-      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
-      <div class="strip"><img src="../assets/stylists/bibi.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_04_mirrors_row.jpg" alt="" loading="lazy"></div>
-      <p class="desc">Specialising in layered cuts and perms, hippie, wave and shadow perms. Personalised consulting based on your face shape, vibe and personal colour to find your perfect look.<span class="at">ARDOR by HOONS, Chatswood</span></p>
-      <div class="gallery"><div class="gi"><img src="../assets/stylists/bibi.jpg" alt="Bibi L" loading="lazy"><img src="../assets/salons_real/ardor_04_mirrors_row.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_03_stone_shelf.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_05_window_bar.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_02_shampoo.jpg" alt="" loading="lazy"></div></div>
-    </div>
-  </div>
-  <div class="w6-foot rv"><a class="pill" href="../stylists.html">All 15 stylists <svg width="7" height="8" viewBox="0 0 7 8" fill="none" aria-hidden="true"><path fill="currentColor" d="M7.002.499v7h-1V2.206L.707 7.501 0 6.794l5.295-5.295H.002v-1h7Z"/></svg></a></div>
-</section>
-
 <!-- SALONS: v6 blocks -->
-<section id="salons" class="w6">
+<section id="work" class="w6">
   <div class="w6-intro">
     <h2 class="rv">Six salons in Strathfield, Chatswood and Eastwood. Each has its own team and its own room, with the same standard of care in every chair.</h2>
     <span class="mono lab rv" style="--i:1">[ Our salons ]</span>
@@ -220,6 +145,81 @@
   </article>
 </section>
 
+<!-- STYLISTS: v5 rows -->
+<section id="stylists">
+  <div class="intro">
+    <h2 class="rv">Fifteen stylists across six salons, all trained in Korea. Start with our four directors, then find the one who fits your hair. <b>Here are eight of them.</b></h2>
+    <div class="side rv" style="--i:1"><span class="mono">Our stylists</span></div>
+  </div>
+  <div class="rows">
+    <div class="row rv lead" id="yuna" data-href="../stylist-yuna.html" role="button" tabindex="0" style="--i:0">
+      <div class="name">Yuna W<small>Creative Director · ARDOR by HOONS</small><a class="case" href="../book.html?salon=ardor&amp;stylist=yuna">Book with Yuna <i>↗</i></a></div>
+      <div class="tags"><span>Layered perm</span><span>Personal-colour dye</span></div>
+      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
+      <div class="strip"><img src="../assets/stylists/yuna.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_04_mirrors_row.jpg" alt="" loading="lazy"></div>
+      <p class="desc">Layered perm expert, with custom colour matched to your personal colour tone. Formerly at CHAHONG in Seoul.<span class="at">ARDOR by HOONS, Chatswood</span></p>
+      <div class="gallery"><div class="gi"><img src="../assets/stylists/yuna.jpg" alt="Yuna W" loading="lazy"><img src="../assets/salons_real/ardor_04_mirrors_row.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_03_stone_shelf.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_05_window_bar.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_02_shampoo.jpg" alt="" loading="lazy"></div></div>
+    </div>
+    <div class="row rv" id="hyun" data-href="../stylist-hyun.html" role="button" tabindex="0" style="--i:1">
+      <div class="name">Hyun K<small>Director · The HOONS</small><a class="case" href="../book.html?salon=the-hoons&amp;stylist=hyun">Book with Hyun <i>↗</i></a></div>
+      <div class="tags"><span>Face-framing cuts</span><span>Balayage</span><span>Men&#x27;s iron perm</span></div>
+      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
+      <div class="strip"><img src="../assets/stylists/hyun.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_08_mirrors_wide.jpg" alt="" loading="lazy"></div>
+      <p class="desc">From face-framing cuts to soft colours, balayage, natural perms and men’s iron perms, I bring out the best in you with subtle, thoughtful touches. Effortless yet elevated.<span class="at">The HOONS, Eastwood</span></p>
+      <div class="gallery"><div class="gi"><img src="../assets/stylists/hyun.jpg" alt="Hyun K" loading="lazy"><img src="../assets/salons_real/the-hoons_08_mirrors_wide.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_07_mirrors_b.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_02_waiting.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_01_shampoo.jpg" alt="" loading="lazy"></div></div>
+    </div>
+    <div class="row rv" id="min" data-href="../stylist-min.html" role="button" tabindex="0" style="--i:2">
+      <div class="name">Min P<small>Creative Director · Collective</small><a class="case" href="../book.html?salon=collective&amp;stylist=min">Book with Min <i>↗</i></a></div>
+      <div class="tags"><span>C+S design perm</span><span>Ash brown colour</span></div>
+      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
+      <div class="strip"><img src="../assets/stylists/min.jpg" alt="" loading="lazy"><img src="../assets/salons_real/collective_07_mirrors_long.jpg" alt="" loading="lazy"></div>
+      <p class="desc">Easy styles made to suit your lifestyle. Hair that’s simple to manage and naturally beautiful every day.<span class="at">HOONS Collective, Eastwood</span></p>
+      <div class="gallery"><div class="gi"><img src="../assets/stylists/min.jpg" alt="Min P" loading="lazy"><img src="../assets/salons_real/collective_07_mirrors_long.jpg" alt="" loading="lazy"><img src="../assets/salons_real/collective_02_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/collective_09_mirrors_close.jpg" alt="" loading="lazy"><img src="../assets/salons_real/collective_03_shampoo.jpg" alt="" loading="lazy"></div></div>
+    </div>
+    <div class="row rv" id="jisun" data-href="../stylist-jisun.html" role="button" tabindex="0" style="--i:3">
+      <div class="name">Jisun S<small>Creative Director · Métier</small><a class="case" href="../book.html?salon=metier&amp;stylist=jisun">Book with Jisun <i>↗</i></a></div>
+      <div class="tags"><span>Hush cut</span><span>Layered perm</span><span>Natural balayage</span></div>
+      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
+      <div class="strip"><img src="../assets/stylists/jisun.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_06_interior.jpg" alt="" loading="lazy"></div>
+      <p class="desc">Hush cut and layered perm specialist, with natural balayage and personalised designs tailored to your unique beauty.<span class="at">HOONS Métier, Chatswood</span></p>
+      <div class="gallery"><div class="gi"><img src="../assets/stylists/jisun.jpg" alt="Jisun S" loading="lazy"><img src="../assets/salons_real/metier_06_interior.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_04_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_07_interior_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_08_shampoo.jpg" alt="" loading="lazy"></div></div>
+    </div>
+    <div class="row rv" id="may" data-href="../stylist-may.html" role="button" tabindex="0" style="--i:4">
+      <div class="name">May J<small>Director · The Gallery</small><a class="case" href="../book.html?salon=the-gallery&amp;stylist=may">Book with May <i>↗</i></a></div>
+      <div class="tags"><span>Cloud perm</span><span>Hippie waves</span><span>Layered cut</span></div>
+      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
+      <div class="strip"><img src="../assets/stylists/may.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-gallery_10_mirrors_row.jpg" alt="" loading="lazy"></div>
+      <p class="desc">I specialise in soft, detailed textures and styles that match your face shape and personality. Let’s create a fresh, feel-good look that makes you smile every time you see the mirror.<span class="at">HOONS The Gallery, Strathfield</span></p>
+      <div class="gallery"><div class="gi"><img src="../assets/stylists/may.jpg" alt="May J" loading="lazy"><img src="../assets/salons_real/the-gallery_10_mirrors_row.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-gallery_05_mirrors.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-gallery_06_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-gallery_11_waiting.jpg" alt="" loading="lazy"></div></div>
+    </div>
+    <div class="row rv" id="sarang" data-href="../stylist-sarang.html" role="button" tabindex="0" style="--i:5">
+      <div class="name">Sarang K<small>Senior Stylist · The HOONS</small><a class="case" href="../book.html?salon=the-hoons&amp;stylist=sarang">Book with Sarang <i>↗</i></a></div>
+      <div class="tags"><span>Natural perm</span><span>Magic straightening</span></div>
+      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
+      <div class="strip"><img src="../assets/stylists/sarang.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_08_mirrors_wide.jpg" alt="" loading="lazy"></div>
+      <p class="desc">The “Hair Wizard” with 14 years of artistry. I analyse your face shape and hair texture to balance what you want with what your hair needs, and cut down your morning styling time.<span class="at">The HOONS, Eastwood</span></p>
+      <div class="gallery"><div class="gi"><img src="../assets/stylists/sarang.jpg" alt="Sarang K" loading="lazy"><img src="../assets/salons_real/the-hoons_08_mirrors_wide.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_07_mirrors_b.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_02_waiting.jpg" alt="" loading="lazy"><img src="../assets/salons_real/the-hoons_01_shampoo.jpg" alt="" loading="lazy"></div></div>
+    </div>
+    <div class="row rv" id="lauren" data-href="../stylist-lauren.html" role="button" tabindex="0" style="--i:6">
+      <div class="name">Lauren L<small>Senior Stylist · Métier</small><a class="case" href="../book.html?salon=metier&amp;stylist=lauren">Book with Lauren <i>↗</i></a></div>
+      <div class="tags"><span>Layered cuts</span><span>Korean perms</span><span>Colour &amp; highlights</span></div>
+      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
+      <div class="strip"><img src="../assets/stylists/lauren.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_06_interior.jpg" alt="" loading="lazy"></div>
+      <p class="desc">I bring 11 years of experience, including my time at Juno Hair in Korea, to styles designed around your face shape, personality and lifestyle. I love creating polished looks with precise layered cuts, natural wave perms and custom colour.<span class="at">HOONS Métier, Chatswood</span></p>
+      <div class="gallery"><div class="gi"><img src="../assets/stylists/lauren.jpg" alt="Lauren L" loading="lazy"><img src="../assets/salons_real/metier_06_interior.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_04_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_07_interior_reception.jpg" alt="" loading="lazy"><img src="../assets/salons_real/metier_08_shampoo.jpg" alt="" loading="lazy"></div></div>
+    </div>
+    <div class="row rv" id="bibi" data-href="../stylist-bibi.html" role="button" tabindex="0" style="--i:6">
+      <div class="name">Bibi L<small>Senior Stylist · ARDOR by HOONS</small><a class="case" href="../book.html?salon=ardor&amp;stylist=bibi">Book with Bibi <i>↗</i></a></div>
+      <div class="tags"><span>Layered cut</span><span>Layered perm</span><span>Wave perms</span></div>
+      <span class="plus">( <span class="v">View</span><span class="pm">+</span> )</span>
+      <div class="strip"><img src="../assets/stylists/bibi.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_04_mirrors_row.jpg" alt="" loading="lazy"></div>
+      <p class="desc">Specialising in layered cuts and perms, hippie, wave and shadow perms. Personalised consulting based on your face shape, vibe and personal colour to find your perfect look.<span class="at">ARDOR by HOONS, Chatswood</span></p>
+      <div class="gallery"><div class="gi"><img src="../assets/stylists/bibi.jpg" alt="Bibi L" loading="lazy"><img src="../assets/salons_real/ardor_04_mirrors_row.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_03_stone_shelf.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_05_window_bar.jpg" alt="" loading="lazy"><img src="../assets/salons_real/ardor_02_shampoo.jpg" alt="" loading="lazy"></div></div>
+    </div>
+  </div>
+  <div class="w6-foot rv"><a class="pill" href="../stylists.html">All 15 stylists <svg width="7" height="8" viewBox="0 0 7 8" fill="none" aria-hidden="true"><path fill="currentColor" d="M7.002.499v7h-1V2.206L.707 7.501 0 6.794l5.295-5.295H.002v-1h7Z"/></svg></a></div>
+</section>
+
 <!-- SERVICES: v6 accordion -->
 <section id="what" class="s6">
   <div class="s6-head">
@@ -289,6 +289,6 @@
 </section>
 
 </main>
-<script src="s3.js?v=s3a"></script>
+<script src="s3.js?v=s3b"></script>
 </body>
 </html>
