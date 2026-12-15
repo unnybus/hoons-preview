@@ -124,3 +124,12 @@
   dotMetrics().then(() => { measure(); update(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); update(); });
 })();
+
+/* Recent Styles: tiles crossfade one at a time, like a slow GIF */
+(()=>{const b=document.getElementById('igB');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const T=[...b.querySelectorAll('.ig-t')];let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'200px'}).observe(b);
+const seq=[0,1,2,3,0,4,5,6];let k=0;
+setInterval(()=>{if(!vis||document.hidden)return;let t=T[seq[k++%seq.length]];if(!t||t.offsetParent===null)return;
+const im=t.querySelectorAll('img');if(im.length<2)return;let i=[...im].findIndex(x=>x.classList.contains('on'));const n=im[(i+1)%im.length];
+if(!n.complete){n.loading='eager';return}im[i].classList.remove('on');n.classList.add('on');t.href=n.dataset.href;
+const c=t.querySelector('.cap');c.querySelector('b').textContent=n.dataset.s;c.querySelector('i').textContent='by '+n.dataset.b},1500)})();
