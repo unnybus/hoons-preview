@@ -37,15 +37,13 @@ button{cursor:pointer}
 .mn{position:fixed;inset:0;z-index:49;background:var(--bg);padding:110px var(--pad) 2rem;display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
 .mn.on{visibility:visible;opacity:1}
 .mn a{font:500 2rem/1.2 var(--f);letter-spacing:-.02em;border-bottom:1px solid var(--ln);padding:.9rem 0}
-/* hero: two frames of different sizes, each changing on its own */
-.hero{display:grid;grid-template-columns:5fr 7fr;gap:2.5rem;height:100vh;min-height:620px;padding:calc(80px + 1rem) var(--pad) 2.5rem}
-.hero-t{align-self:center;padding-bottom:3vh}
-.hero-t .d1{margin:1.4rem 0 1.5rem}
-.hero-t .sub{font-size:1.05rem;color:var(--mut)}
-.hero-t .acts{display:flex;align-items:center;gap:1.75rem;margin-top:2.5rem;flex-wrap:wrap}
-.hero-p{display:grid;grid-template-columns:4fr 7fr;gap:1.25rem;align-items:end;min-height:0}
-.hero-p .b{height:100%}
-.hero-p .s{aspect-ratio:3/4}
+/* hero (12/16 진선님: 첫 화면은 혜움 방식 그대로) : 화면 가득 사진 + 아래에 가로로 꽉 차는 로고 */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.hero .xf{position:absolute;inset:0}
+.hero .xf img.m{display:none}
+.hero .wm{position:absolute;left:var(--pad);right:var(--pad);bottom:2.25rem;z-index:2;margin:0}
+.hero .wm img{display:block;width:100%;height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* brand line, moving */
 .mq{overflow:hidden;white-space:nowrap;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:1.15rem 0}
 .mq div{display:inline-block;animation:mq 46s linear infinite}
@@ -312,12 +310,10 @@ body.bkp .hd{background:var(--bg)}
  .hd-nav{display:none}
  .hd-menu{display:inline-flex;align-items:center}
  .mn{padding-top:90px}
- .hero{grid-template-columns:1fr;gap:2.25rem;height:auto;min-height:0;padding:calc(64px + 2.25rem) var(--pad) 1.5rem}
- .hero-t{padding-bottom:0}
- .hero-t .d1{font-size:2.9rem;margin:1rem 0 1rem}
- .hero-t .acts{margin-top:1.75rem;gap:1.4rem}
- .hero-p{gap:.75rem}
- .hero-p .b{height:auto;aspect-ratio:3/4}
+ .hero{height:88vh;height:88svh;min-height:520px}
+ .hero .wm{bottom:1.4rem}
+ .hero .xf img.m{display:block}
+ .hero .xf img.d{display:none}
  .mq{padding:1rem 0}
  .sec{padding-top:5.5rem}
  .sh{padding-bottom:1.75rem}

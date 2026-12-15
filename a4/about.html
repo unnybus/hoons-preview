@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="k.css?v=k2">
+<link rel="stylesheet" href="k.css?v=k3">
 </head>
 <body>
 <header class="hd s" id="hd">
@@ -55,12 +55,12 @@ var am=document.querySelectorAll('.amt,.ff'),own=document.getElementById('own');
 [].forEach.call(am,function(b){b.addEventListener('click',function(){[].forEach.call(am,function(x){x.classList.toggle('on',x===b)});if(own)own.value=''})});
 if(own)own.addEventListener('input',function(){own.value=own.value.replace(/\D/g,'');[].forEach.call(am,function(x){x.classList.remove('on')})});
 /* photos that change on their own */
-function next(f){var im=f.querySelectorAll('img');if(im.length<2)return;var i=[].findIndex.call(im,function(x){return x.classList.contains('on')}),n=im[(i+1)%im.length];
+function next(f){var im=[].filter.call(f.querySelectorAll('img'),function(x){return getComputedStyle(x).display!=='none'});if(im.length<2)return;var i=[].findIndex.call(im,function(x){return x.classList.contains('on')}),n=im[(i+1)%im.length];
   if(!n.complete){n.loading='eager';return}im[i].classList.remove('on');n.classList.add('on');
   if(n.dataset.href){f.href=n.dataset.href;var c=f.querySelector('span');if(c)c.textContent=n.dataset.s}}
 if(!rm){
   var hf=document.querySelectorAll('.hero .xf');
-  if(hf.length){setInterval(function(){if(!document.hidden&&scrollY<innerHeight)next(hf[1])},3400);setTimeout(function(){setInterval(function(){if(!document.hidden&&scrollY<innerHeight)next(hf[0])},3400)},1700)}
+  if(hf.length){setInterval(function(){if(!document.hidden&&scrollY<innerHeight)next(hf[0])},5200)}
   var ps=document.querySelector('.ps');
   if(ps){var T=[].slice.call(ps.querySelectorAll('.ps-col a')),vis=false,k=0,ord=T.map(function(_,i){return (i*7)%T.length});
     new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(ps);
