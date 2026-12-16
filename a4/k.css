@@ -274,11 +274,12 @@ html.nos{overflow:hidden}
 .sv-r span:last-child{text-align:right}
 .sv-f{margin-top:1.25rem;font-size:13px;color:var(--mut)}
 /* gift cards */
-.gc{display:grid;grid-template-columns:5fr 7fr;grid-template-areas:"lead fig" "form fig";grid-template-rows:auto 1fr;column-gap:2.5rem;padding:8rem var(--pad) 0}
-.gc .lead{grid-area:lead}
-.gc .gform{grid-area:form;margin-top:2.6rem}
-.gv{grid-area:fig;align-self:center;justify-self:center;width:100%;max-width:640px}
-.gv img{display:block;width:100%;height:auto}
+/* 12/17 진선님: "그냥 다른 서브 메뉴처럼 이미지 넣을래" → 가격표와 같은 구조: 왼쪽 제목 + 금액 선택, 오른쪽 세로 사진 칸(화면 끝까지). 폴더 버전: build5_k30_folder_layout_backup.py */
+.gc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;min-height:100dvh;padding-top:80px;border-bottom:1px solid var(--ln)}
+.gc-l{padding:5.5rem var(--pad) 5rem}
+.gc .gform{max-width:640px;margin-top:3rem}
+.gc-f{position:relative;background:#100d09;overflow:hidden}
+.gc-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
 .gc .lead .d1{margin:1rem 0 2rem}
 .gc .lead h3{font:500 1.35rem/1.35 var(--f);letter-spacing:-.01em}
 .gc .lead p.t{margin-top:.8rem;color:var(--mut)}
@@ -526,9 +527,12 @@ body.bkp .hd{background:var(--bg)}
  .sv-r{grid-template-columns:1fr auto;gap:.15rem 1rem;font-size:14px}
  .sv-r span:nth-child(2){grid-row:2}
  .sv-r span:last-child{grid-row:1/3;grid-column:2;align-self:center}
- .gc{grid-template-columns:1fr;grid-template-areas:"lead" "fig" "form";grid-template-rows:auto;gap:0;padding-top:5.5rem}
- .gv{margin:.5rem auto .25rem;width:86%;max-width:440px}
- .gc .gform{margin-top:1rem}
+ .gc{grid-template-columns:1fr;grid-template-areas:"lead" "fig" "form";min-height:0;padding-top:64px;border-bottom:0}
+ .gc-l{display:contents}
+ .gc .lead{grid-area:lead;padding:3rem var(--pad) 2rem}
+ .gc-f{grid-area:fig;aspect-ratio:4/5}
+ .gc-f img{object-position:50% 95%}
+ .gc .gform{grid-area:form;max-width:none;margin-top:0;padding:2rem var(--pad) 0}
  .gc .lead .d1{margin-bottom:1.25rem}
  .ft{margin-top:5.5rem}
  #stylists .st article:nth-child(n+5){display:none}

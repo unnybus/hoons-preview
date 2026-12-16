@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="k.css?v=k27">
+<link rel="stylesheet" href="k.css?v=k33">
 </head>
 <body>
 <header class="hd s" id="hd">
@@ -74,9 +74,10 @@ if(tb){var ta=tb.querySelectorAll('a'),sbs=document.querySelectorAll('.sb'),pt=d
   document.addEventListener('click',function(ev){var a=ev.target.closest('.stb a,.pn a');if(!a)return;ev.preventDefault();var id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);pick(id,a.closest('.pn')?2:1)});
   addEventListener('hashchange',function(){pick(location.hash.slice(1),2)});
   pick(location.hash.slice(1),location.hash?2:0)}
-var am=document.querySelectorAll('.amt,.ff'),own=document.getElementById('own');
-[].forEach.call(am,function(b){b.addEventListener('click',function(){[].forEach.call(am,function(x){x.classList.toggle('on',x===b)});if(own)own.value=''})});
-if(own)own.addEventListener('input',function(){own.value=own.value.replace(/\D/g,'');[].forEach.call(am,function(x){x.classList.remove('on')})});
+var am=document.querySelectorAll('.amt,.ff'),own=document.getElementById('own'),gpa=document.getElementById('gpa');
+function gset(v){if(gpa&&+v)gpa.textContent='$'+(+v).toLocaleString('en-AU')}
+[].forEach.call(am,function(b){b.addEventListener('click',function(){[].forEach.call(am,function(x){x.classList.toggle('on',x===b)});if(own)own.value='';gset(b.classList.contains('ff')?1200:b.dataset.v)})});
+if(own)own.addEventListener('input',function(){own.value=own.value.replace(/\D/g,'').slice(0,5);[].forEach.call(am,function(x){x.classList.remove('on')});gset(own.value)});
 /* photos that change on their own */
 function next(f){var im=[].filter.call(f.querySelectorAll('img'),function(x){return getComputedStyle(x).display!=='none'});if(im.length<2)return;var i=[].findIndex.call(im,function(x){return x.classList.contains('on')}),n=im[(i+1)%im.length];
   if(!n.complete){n.loading='eager';return}im[i].classList.remove('on');n.classList.add('on');
