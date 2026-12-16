@@ -45,10 +45,11 @@ button{cursor:pointer}
 .hero .wm img{display:block;width:100%;height:auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* brand line, moving */
-.mq{overflow:hidden;white-space:nowrap;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:1.15rem 0}
-.mq div{display:inline-block;animation:mq 46s linear infinite}
-.mq span{font:500 1rem/1 var(--f);margin-right:2.2rem}
-.mq i{display:inline-block;width:5px;height:5px;background:var(--acc);margin-right:2.2rem;vertical-align:middle}
+/* 12/16 진선님: "글씨 돌아가는 거 AI 티 난다 → 까만 배경, 얇게, 간격 맞춰서". 검정 얇은 띠, 작은 글씨, 칸마다 같은 간격 + 가는 세로선 */
+.mq{overflow:hidden;background:var(--ink);color:rgba(247,245,240,.86);height:40px}
+.mq div{display:flex;width:max-content;height:100%;animation:mq 110s linear infinite}
+.mq span{flex:none;position:relative;display:flex;align-items:center;height:100%;padding:0 calc(2.5rem - .18em) 0 2.5rem;font:400 11px/1 var(--f);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.mq span::before{content:"";position:absolute;left:0;top:50%;width:1px;height:10px;margin-top:-5px;background:rgba(247,245,240,.34)}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* sections */
 .sec{padding-top:8rem}
@@ -328,7 +329,8 @@ body.bkp .hd{background:var(--bg)}
  .hero .wm{bottom:1.4rem}
  .hero .xf img.m{display:block}
  .hero .xf img.d{display:none}
- .mq{padding:1rem 0}
+ .mq{height:36px}
+ .mq span{padding:0 calc(1.75rem - .16em) 0 1.75rem;font-size:10px;letter-spacing:.16em}
  .sec{padding-top:5.5rem}
  .sh{padding-bottom:1.75rem}
  .ph{grid-template-columns:1fr;gap:1rem;padding-top:5.5rem}
