@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="k.css?v=k3">
+<link rel="stylesheet" href="k.css?v=k4">
 </head>
 <body>
 <header class="hd s" id="hd">
@@ -51,6 +51,16 @@ function grp(btns,fn){[].forEach.call(btns,function(b){b.addEventListener('click
 var sts=document.querySelectorAll('.st article');
 grp(document.querySelectorAll('#sf button'),function(v){[].forEach.call(sts,function(a){a.hidden=v!=='all'&&a.dataset.s!==v})});
 grp(document.querySelectorAll('#vf button'),function(v){[].forEach.call(document.querySelectorAll('.sv-g'),function(g){g.hidden=g.dataset.g!==v})});
+/* salons: one salon at a time */
+var tb=document.getElementById('stb');
+if(tb){var ta=tb.querySelectorAll('a'),sbs=document.querySelectorAll('.sb'),pt=document.querySelector('.pt');document.querySelector('main').classList.add('tj');
+  var pick=function(id,go){if(!document.getElementById(id)||!document.getElementById(id).classList.contains('sb'))id=sbs[0].id;
+    [].forEach.call(sbs,function(x){x.classList.toggle('on',x.id===id)});
+    [].forEach.call(ta,function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');tb.scrollLeft=a.offsetLeft-(tb.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')});
+    var y=pt.offsetHeight-hd.offsetHeight;if(go===2||(go===1&&scrollY>y))scrollTo({top:y,behavior:'instant'})};
+  document.addEventListener('click',function(ev){var a=ev.target.closest('.stb a,.pn a');if(!a)return;ev.preventDefault();var id=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+id);pick(id,a.closest('.pn')?2:1)});
+  addEventListener('hashchange',function(){pick(location.hash.slice(1),2)});
+  pick(location.hash.slice(1),location.hash?2:0)}
 var am=document.querySelectorAll('.amt,.ff'),own=document.getElementById('own');
 [].forEach.call(am,function(b){b.addEventListener('click',function(){[].forEach.call(am,function(x){x.classList.toggle('on',x===b)});if(own)own.value=''})});
 if(own)own.addEventListener('input',function(){own.value=own.value.replace(/\D/g,'');[].forEach.call(am,function(x){x.classList.remove('on')})});

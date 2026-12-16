@@ -82,9 +82,23 @@ button{cursor:pointer}
 .pg{padding-top:calc(80px + 5.5rem)!important;min-height:86vh}
 /* salon page: details stay put on the left, every photo of the salon on the right */
 .sb{display:grid;grid-template-columns:3fr 9fr;gap:1.25rem;padding:0 var(--pad);margin-top:7.5rem;scroll-margin-top:100px}
-.pt+.sb{margin-top:0}
+.pt-s{padding-bottom:2.5rem}
+.pt-s .d1{font-size:clamp(2.4rem,4.2vw,3.6rem)}
+.stb{position:sticky;top:80px;z-index:40;display:flex;gap:2.6rem;padding:0 var(--pad);background:var(--bg);border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+.stb::-webkit-scrollbar{display:none}
+.stb a{flex:none;font:500 15px/1 var(--f);color:var(--mut);padding:1.2rem 0 1.1rem;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s}
+.stb a small{font:400 13px/1 var(--f);margin-left:.3rem}
+.stb a:hover,.stb a.on{color:var(--ink)}
+.stb a.on{border-bottom-color:var(--ink)}
+.stb+.sb{margin-top:3rem}
+main.tj .sb{display:none;margin-top:3rem}
+main.tj .sb.on{display:grid;animation:fd .4s ease}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+.pn{grid-column:2;display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem;padding-top:1.4rem;border-top:1px solid var(--ln)}
+.pn a{font:500 15px/1.2 var(--f)}
+.pn a:hover{color:var(--acc)}
 .sb>*{min-width:0}
-.sb .l{position:sticky;top:104px;align-self:start;padding-right:1rem}
+.sb .l{position:sticky;top:164px;align-self:start;padding-right:1rem}
 .sb .l .d2{font-size:clamp(1.8rem,2.6vw,2.5rem);margin:1rem 0 1.25rem}
 .sb address{font-style:normal;font-size:15px;line-height:1.6;color:var(--mut)}
 .sb .tel{font-size:15px;color:var(--mut)}
@@ -330,6 +344,12 @@ body.bkp .hd{background:var(--bg)}
  .pg{padding-top:calc(64px + 3rem)!important}
  .pg .d1{font-size:2.7rem}
  .idx{margin-top:2rem;gap:.5rem 1.4rem}
+ .pt-s{padding-bottom:1.5rem}
+ .pt-s .d1{font-size:2.2rem}
+ .stb{top:64px;gap:1.6rem}
+ .stb a{padding:1rem 0 .9rem;font-size:14px}
+ .stb+.sb,main.tj .sb{margin-top:2rem}
+ .pn{grid-column:1;margin-top:.5rem}
  .sb{grid-template-columns:1fr;gap:1.5rem;margin-top:5rem}
  .sb .l{position:static;padding-right:0}
  .sb .g{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad);scroll-padding-left:var(--pad)}
