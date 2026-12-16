@@ -7,8 +7,8 @@
 <meta name="description" content="A little something for someone special. HOONS gift cards, sent by email.">
 <meta name="theme-color" content="#F7F5F0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="k.css?v=k17">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="k.css?v=k27">
 </head>
 <body>
 <header class="hd s" id="hd">
@@ -50,6 +50,17 @@ function grp(btns,fn){[].forEach.call(btns,function(b){b.addEventListener('click
 var sts=document.querySelectorAll('.st article');
 grp(document.querySelectorAll('#sf button'),function(v){[].forEach.call(sts,function(a){a.hidden=v!=='all'&&a.dataset.s!==v})});
 grp(document.querySelectorAll('#vf button'),function(v){[].forEach.call(document.querySelectorAll('.sv-g'),function(g){g.hidden=g.dataset.g!==v})});
+/* price list: side tabs + one photo that follows the category.
+   desktop: all categories in one list, tab = jump + photo swap, scroll also swaps.
+   mobile (<=900): one category at a time, tab = switch (12/17 진선님: "모바일은 쭉 스크롤말고 탭으로 이동") */
+var plt=document.getElementById('plt');
+if(plt){var pa=plt.querySelectorAll('a[href^="#"]'),pc=document.querySelectorAll('.pl-c'),pi=document.querySelectorAll('.pl-fs img'),pcur=-1,plock=0,plMob=function(){return innerWidth<=900};
+function pset(i){if(i===pcur)return;pcur=i;[].forEach.call(pa,function(a,k){a.classList.toggle('on',k===i)});[].forEach.call(pi,function(m,k){m.classList.toggle('on',k===i)});[].forEach.call(pc,function(s,k){s.classList.toggle('on',k===i)});if(plt.scrollWidth>plt.clientWidth)plt.scrollTo({left:pa[i].offsetLeft-20,behavior:'smooth'})}
+function pgo(i,sm){pset(i);if(plMob()){var t=plt.closest('.pl-main').getBoundingClientRect().top+scrollY-64;if(scrollY>t)scrollTo({top:t,behavior:'auto'});return}plock=Date.now()+1000;scrollTo({top:pc[i].getBoundingClientRect().top+scrollY-79,behavior:sm?'smooth':'auto'})}
+[].forEach.call(pa,function(a,i){a.addEventListener('click',function(e){e.preventDefault();pgo(i,true);history.replaceState(null,'','#'+pc[i].id)})});
+addEventListener('scroll',function(){if(plMob()||Date.now()<plock)return;var m=innerHeight*.4,i=0;[].forEach.call(pc,function(s,k){if(s.getBoundingClientRect().top<=m)i=k});pset(i)},{passive:true});
+var ph=-1;[].forEach.call(pc,function(s,k){if(s.id===location.hash.slice(1))ph=k});pset(ph>0?ph:0);if(ph>0)setTimeout(function(){if(plMob())scrollTo({top:plt.closest('.pl-main').getBoundingClientRect().top+scrollY-64,behavior:'auto'});else pgo(ph,false)},60);
+addEventListener('load',function(){if(plMob())[].forEach.call(document.querySelectorAll('.pl-mi'),function(m){m.loading='eager'})})}
 /* salons: one salon at a time */
 var tb=document.getElementById('stb');
 if(tb){var ta=tb.querySelectorAll('a'),sbs=document.querySelectorAll('.sb'),pt=document.querySelector('.pt');document.querySelector('main').classList.add('tj');
