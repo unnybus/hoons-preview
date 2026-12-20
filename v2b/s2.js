@@ -46,7 +46,7 @@
     media.style.width = cw + 'px'; media.style.height = ch + 'px';
     media.style.setProperty('--ov', 1 - clamp(e / .85));
     hero.style.setProperty('--o', clamp((e - .5) / .4));
-    hero.style.setProperty('--so', 1 - clamp(hp / .08));
+    hero.style.setProperty('--so', 1 - clamp(hp / .08)); hd.style.setProperty('--lo', clamp((hp - .085) / .05));
     const heroDark = window.scrollY < hero.offsetHeight - vh * .9 && (vh - ch) / 2 < 2.4 * rem;
 
     // works: rows drift sideways in opposite directions
@@ -65,7 +65,7 @@
     const svDark = false;   // salons: now the map section, see s2-map.js
 
     const fr = ft.getBoundingClientRect();
-    hd.classList.toggle('is-dark', whyDark || svDark || fr.top <= 2.5 * rem);
+    hd.classList.toggle('is-blend', heroDark); hd.classList.toggle('is-dark', whyDark || svDark || fr.top <= 2.5 * rem);
   }
 
   function loop() {
