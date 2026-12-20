@@ -61,12 +61,12 @@
     $$('[data-h]').forEach(el => { const h = JSON.parse(el.dataset.h)[di]; el.textContent = h ? 'Open today ' + h : 'Closed today'; });
     $$('[data-hrs]').forEach(ul => { const li = ul.children[di]; if (li) li.classList.add('today'); });
   } catch (e) {}
-  // stylists: two filters at once (salon suburb + specialty)
+  // stylists: filter by salon (12/21: specialty filter removed; profiles are grouped by salon)
   const list = $('#plist');
   if (list) {
-    const items = $$('.sb', list), empty = $('#pempty'), st = { sub: 'all', cat: 'all' };
-    const apply = () => { let n = 0; items.forEach(it => { const ok = (st.sub === 'all' || it.dataset.sub === st.sub) && (st.cat === 'all' || it.dataset.cat.split(' ').includes(st.cat)); it.hidden = !ok; if (ok) it.classList.toggle('flip', n++ % 2 === 1); }); if (empty) empty.hidden = n > 0; };
-    [['#f-sub', 'sub'], ['#f-cat', 'cat']].forEach(([sel, key]) => $$(sel + ' button').forEach(b => b.addEventListener('click', () => { st[key] = b.dataset.f; $$(sel + ' button').forEach(x => x.classList.toggle('on', x === b)); apply(); })));
+    const items = $$('.sb', list), groups = $$('.sg', list);
+    $$('#f-sal button').forEach(b => b.addEventListener('click', () => { const f = b.dataset.f; $$('#f-sal button').forEach(x => x.classList.toggle('on', x === b));
+      [...groups, ...items].forEach(it => { it.hidden = !(f === 'all' || it.dataset.salon === f); }); }));
   }
   // gift cards: pick an amount
   const picks = $$('.amt'), own = $('#gc-own');
